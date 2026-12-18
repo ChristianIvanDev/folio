@@ -82,6 +82,8 @@ export interface Certificado {
   rfc: string;
   titular: string;
   emisor: string;
+  /** Quién lo emitió, según el SAT: real, de pruebas («AC UAT») u otro. */
+  origen: 'sat' | 'sat-pruebas' | 'otro';
   /** Llave pública (SubjectPublicKeyInfo en DER) para WebCrypto. */
   spki: Uint8Array<ArrayBuffer>;
 }
@@ -118,6 +120,7 @@ export function leerCertificado(der: Uint8Array<ArrayBuffer>): Certificado {
     rfc,
     titular: sujeto[OID_NOMBRE] ?? sujeto[OID_ORG] ?? '',
     emisor: emisorCert[OID_ORG] ?? emisorCert[OID_NOMBRE] ?? '',
+    origen: !/SERVICIO DE ADMINISTRACION TRIBUTARIA/i.test(emisorCert[OID_ORG] ?? '') ? 'otro' : /UAT|PRUEBA/i.test(emisorCert[OID_NOMBRE] ?? '') ? 'sat-pruebas' : 'sat',
     spki: der.slice(spki.cabecera, spki.fin),
   };
 }

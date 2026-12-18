@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b",
-    "reglas": "node scripts/reglas.mjs"
+    "reglas": "node scripts/reglas.mjs",
+    "ejemplos": "node scripts/ejemplos.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

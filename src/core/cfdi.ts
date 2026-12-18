@@ -376,6 +376,8 @@ export async function revisar(doc: Document, archivo: string): Promise<Factura> 
     if (tiene(c, 'Certificado')) {
       certificado = leerCertificado(base64(c.getAttribute('Certificado')!));
       if (certificado.numero !== c.getAttribute('NoCertificado')) error('Certificado', `El número de certificado ${c.getAttribute('NoCertificado')} no es el del certificado incluido (${certificado.numero}).`);
+      if (certificado.origen === 'sat-pruebas') aviso('Certificado', 'Es un certificado de pruebas del SAT: sirve para ensayar, no para facturar de verdad.');
+      if (certificado.origen === 'otro') aviso('Certificado', 'El certificado no lo emitió el SAT, así que la factura no tiene validez fiscal.');
       if (certificado.rfc && certificado.rfc !== base.emisor.rfc) error('Certificado', `El certificado es del RFC ${certificado.rfc}, no del emisor ${base.emisor.rfc}.`);
       const cuando = Date.parse(`${base.fecha}Z`);
       if (!Number.isNaN(cuando) && (cuando < certificado.desde.getTime() || cuando > certificado.hasta.getTime())) {
