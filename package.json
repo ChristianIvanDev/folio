@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc -b",
     "reglas": "node scripts/reglas.mjs",
-    "ejemplos": "node scripts/ejemplos.mjs"
+    "ejemplos": "node scripts/ejemplos.mjs",
+    "capturas": "node scripts/capturas.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",

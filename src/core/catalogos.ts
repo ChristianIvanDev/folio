@@ -115,7 +115,7 @@ export const TIPO_RELACION: Record<string, string> = {
   '03': 'Devolución de mercancía sobre facturas o traslados previos',
   '04': 'Sustitución de los CFDI previos',
   '05': 'Traslados de mercancías facturados previamente',
-  '06': 'Factura generada por los traslados previos',
+  '06': 'Factura de los traslados previos',
   '07': 'CFDI por aplicación de anticipo',
 };
 
