@@ -11,6 +11,7 @@ import { Resumen } from './components/Resumen';
 import { Lista } from './components/Lista';
 import { Detalle } from './components/Detalle';
 import { Revision } from './components/Revision';
+import { Aviso, abrirDescargo } from './components/Aviso';
 
 type Vista = 'resumen' | 'facturas' | 'revision';
 
@@ -148,11 +149,20 @@ export function App() {
       ) : null}
 
       {abierta && <Detalle f={abierta} rfc={rfc} alCerrar={() => setAbierta(null)} />}
+      <Aviso
+        clave="folio:descargo:v1"
+        nombre="Folio"
+        fuenteOficial="el SAT (el verificador de CFDI y tu buzón tributario), tu contador o el emisor de la factura"
+        especificos={[
+          <><strong>Un sello válido no significa que la factura esté vigente.</strong> Folio no consulta al SAT: no sabe si una factura fue cancelada ni comprueba el sello del SAT del timbre.</>,
+          <><strong>El resumen no es tu declaración.</strong> Los totales dependen de las facturas que cargues y de cómo las clasifica Folio; puede faltar o sobrar información.</>,
+        ]}
+      />
       {arrastrando && <div className="soltar" aria-hidden="true"><p>Suelta aquí tus XML o ZIP</p></div>}
 
       <footer className="pie">
         <p>Folio revisa tus facturas en este navegador: no se suben a ningún servidor y siguen aquí solo mientras la página esté abierta.</p>
-        <p>No consulta al SAT, así que no sabe si una factura fue cancelada. <a href="https://github.com/ChristianIvanDev/folio" rel="noopener" target="_blank">Código en GitHub</a></p>
+        <p>No consulta al SAT, así que no sabe si una factura fue cancelada. Los resultados pueden tener errores: <button type="button" className="enlace-descargo" onClick={abrirDescargo}>descargo de responsabilidad</button>. <a href="https://github.com/ChristianIvanDev/folio" rel="noopener" target="_blank">Código en GitHub</a></p>
       </footer>
     </div>
   );

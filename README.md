@@ -66,9 +66,13 @@ Todo pasa en tu navegador: las facturas no salen de tu computadora.
 - **No consulta al SAT.** Por eso no sabe si una factura fue cancelada, ni comprueba el sello del SAT dentro del timbre: para eso está el verificador del SAT. Folio comprueba que la factura no se modificó y que sus números cuadran.
 - No sustituye a tu contador: el resumen te ayuda a revisar, pero no es una declaración.
 
+## Descargo de responsabilidad
+
+Folio es una herramienta informativa y de apoyo; no es asesoría fiscal ni contable. Sus resultados pueden tener errores o no coincidir con la realidad. Por ejemplo, un sello válido no dice si la factura fue cancelada. Confirma siempre con el SAT o con tu contador. Se usa bajo tu responsabilidad, tal cual y sin garantía. La página pide aceptar este aviso antes de usarla.
+
 ## Privacidad
 
-- Las facturas se leen en tu navegador y solo viven mientras la página esté abierta. Nada se sube ni se guarda.
+- Las facturas se leen en tu navegador y solo viven mientras la página esté abierta. Nada se sube. Lo único que se guarda, en el propio navegador, es la fecha en que aceptaste el descargo de responsabilidad.
 - No hay cuentas, cookies, analítica ni servidor propio.
 - Las fuentes se sirven desde el mismo sitio, así que ninguna visita se le avisa a un tercero.
 - La versión publicada trae una política de seguridad del contenido: solo corre el código de la propia página y solo se conecta a ella misma.
