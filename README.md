@@ -1,3 +1,5 @@
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Folio
 
 **Revisa tus facturas CFDI 4.0 sin subirlas a ningún lado.** Sueltas los XML, o el ZIP de la descarga masiva del SAT, y Folio revisa cada factura:

@@ -101,7 +101,7 @@ export function App() {
     <div className="app">
       <header className="cabecera">
         <a className="marca" href="./" onClick={(e) => { e.preventDefault(); reiniciar(); }}>
-          <span className="marca__sello" aria-hidden="true">F</span>
+          <img className="marca__logo" src="favicon.svg" alt="" width="34" height="34" />
           <span>Folio</span>
         </a>
         {!vacio && (
