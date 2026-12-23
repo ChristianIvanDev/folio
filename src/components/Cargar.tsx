@@ -1,4 +1,4 @@
-export function Cargar({ alElegir, alEjemplos }: { alElegir: (f: File[]) => void; alEjemplos: () => void }) {
+export function Cargar({ alElegir, alEjemplos, sinEjemplos }: { alElegir: (f: File[]) => void; alEjemplos: () => void; sinEjemplos: boolean }) {
   return (
     <main className="inicio">
       <section className="inicio__texto">
@@ -15,6 +15,7 @@ export function Cargar({ alElegir, alEjemplos }: { alElegir: (f: File[]) => void
           </label>
           <button type="button" className="boton boton--grande" onClick={alEjemplos}>Probar con facturas de ejemplo</button>
         </div>
+        <p className="nota" role="status">{sinEjemplos && <strong>No se pudieron bajar las facturas de ejemplo. Revisa tu conexión; tus propios archivos sí se revisan sin internet.</strong>}</p>
         <p className="nota">Todo pasa en este navegador. Puedes desconectarte de internet después de abrir la página y sigue funcionando.</p>
       </section>
 

@@ -24,6 +24,7 @@ export function App() {
   const [vista, setVista] = useState<Vista>('resumen');
   const [abierta, setAbierta] = useState<Factura | null>(null);
   const [arrastrando, setArrastrando] = useState(false);
+  const [sinEjemplos, setSinEjemplos] = useState(false);
 
   const procesar = useCallback(async (entradas: Entrada[], extra: string[] = []) => {
     if (entradas.length === 0 && extra.length === 0) return;
@@ -46,8 +47,20 @@ export function App() {
 
   const cargarEjemplos = useCallback(async () => {
     const base = import.meta.env.BASE_URL;
-    const nombres: string[] = await (await fetch(`${base}ejemplos/indice.json`)).json();
-    const entradas = await Promise.all(nombres.map(async (n) => ({ nombre: n, texto: await (await fetch(`${base}ejemplos/${encodeURIComponent(n)}`)).text() })));
+    const pedir = async (n: string) => {
+      const r = await fetch(`${base}ejemplos/${encodeURIComponent(n)}`);
+      if (!r.ok) throw new Error(`${n}: ${r.status}`);
+      return r;
+    };
+    let entradas: Entrada[];
+    setSinEjemplos(false);
+    try {
+      const nombres: string[] = await (await pedir('indice.json')).json();
+      entradas = await Promise.all(nombres.map(async (n) => ({ nombre: n, texto: await (await pedir(n)).text() })));
+    } catch {
+      setSinEjemplos(true);
+      return;
+    }
     await procesar(entradas);
   }, [procesar]);
 
@@ -125,7 +138,7 @@ export function App() {
       )}
 
       {vacio && !avance ? (
-        <Cargar alElegir={cargarArchivos} alEjemplos={cargarEjemplos} />
+        <Cargar alElegir={cargarArchivos} alEjemplos={cargarEjemplos} sinEjemplos={sinEjemplos} />
       ) : !vacio ? (
         <main className="contenido">
           <div className="contexto">
